@@ -563,24 +563,8 @@
         // 2. CẤU HÌNH MÁY CHỦ ĐÁM MÂY (Dành khi đưa lên GitHub Pages / tên miền riêng)
         // Hãy thay thế chữ null bên dưới bằng đoạn cấu hình lấy từ Firebase Console
         // (xem hướng dẫn chi tiết trong file huong_dan_tao_web_free.md).
-        // Ví dụ:
-        // const CUSTOM_FIREBASE_CONFIG = {
-        //   apiKey: "AIza...",
-        //   authDomain: "ten-du-an.firebaseapp.com",
-        //   projectId: "ten-du-an",
-        //   storageBucket: "ten-du-an.firebasestorage.app",
-        //   messagingSenderId: "123456789",
-        //   appId: "1:123456789:web:abcdef"
-        // };
         // =========================================================================
-        const CUSTOM_FIREBASE_CONFIG = {
-  apiKey: "AIzaSy...",
-  authDomain: "web-doc-truyen-43d24.firebaseapp.com",
-  projectId: "web-doc-truyen-43d24",
-  storageBucket: "web-doc-truyen-43d24.firebasestorage.app",
-  messagingSenderId: "1234567890",
-  appId: "1:1234567890:web:abcdef123456"
-};
+        const CUSTOM_FIREBASE_CONFIG = null;
 
         // Dữ liệu mặc định (Chương 1 đã dịch) để luôn hiển thị ngay cả khi mở lần đầu
         const DEFAULT_STORY = {
@@ -847,8 +831,8 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
         let lastKnownScrollPercent = 0;
 
         // Trạng thái thao tác duyệt / xóa của Chủ web
-        let pendingRejectTarget = null; // { type: 'story'|'chapter', id: string }
-        let pendingDeleteTarget = null; // { type: 'story'|'chapter', id: string }
+        let pendingRejectTarget = null;
+        let pendingDeleteTarget = null;
 
         // Biến kết nối đám mây
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'tu-truyen-cong-dong-v1';
@@ -859,6 +843,17 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
         let unsubscribeProgress = null;
         let unsubscribeStories = null;
         let unsubscribeChapters = null;
+
+        // Hàm thoát ký tự HTML an toàn
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return '';
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
 
         // Các hàm kiểm tra quyền tài khoản
         function isGoogleUser() {
@@ -955,7 +950,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                 cloudConnected = true;
                 setupNotice.classList.add('hidden');
 
-                // Khôi phục phiên đăng nhập Google trước đó (nếu có) trước khi đăng nhập ẩn danh cho khách
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
                 } else {
@@ -976,7 +970,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                 subscribePublicData();
                 subscribeUserProgress();
 
-                // Lắng nghe thay đổi khi người dùng Đăng nhập / Đăng xuất Google
                 onAuthStateChanged(auth, (user) => {
                     currentUser = user;
                     updateAuthUI();
@@ -992,10 +985,9 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         }
 
-        // Lắng nghe danh sách truyện & chương chung từ máy chủ đám mây (tất cả thiết bị đều thấy)
+        // Lắng nghe danh sách truyện & chương chung từ máy chủ đám mây
         function subscribePublicData() {
             if (!db) return;
-            // Trong môi trường cần xác thực trước khi đọc, đảm bảo có currentUser
             if (typeof __initial_auth_token !== 'undefined' && !currentUser) return;
 
             const syncStatus = document.getElementById('sync-status');
@@ -1049,7 +1041,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             });
         }
 
-        // Lắng nghe tiến độ đọc riêng của từng tài khoản (đồng bộ giữa điện thoại & máy tính)
+        // Lắng nghe tiến độ đọc riêng của từng tài khoản
         function subscribeUserProgress() {
             if (unsubscribeProgress) {
                 unsubscribeProgress();
@@ -1119,7 +1111,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                 if (activeView === 'admin') window.showView('home');
                 if (homeTab === 'mine') homeTab = 'public';
 
-                // Quay về trạng thái khách ẩn danh để vẫn đọc được truyện công khai
                 try {
                     await signInAnonymously(auth);
                 } catch (e) {
@@ -1168,7 +1159,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                 if (homeTab === 'mine') homeTab = 'public';
             }
 
-            // Chỉ Chủ web mới thấy nút Duyệt bài
             btnAdmin.classList.toggle('hidden', !isAdmin());
             updatePendingBadges();
         }
@@ -1289,7 +1279,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         };
 
-        // Chuyển Tab trên trang chủ (Truyện công khai / Bài đăng của tôi)
+        // Chuyển Tab trên trang chủ
         window.switchHomeTab = function(tab) {
             homeTab = tab;
             const btnPublic = document.getElementById('tab-home-public');
@@ -1395,7 +1385,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                 }).join('');
             }
 
-            // Hiển thị thêm danh sách chương tác giả đã gửi trong tab "Bài đăng của tôi"
             if (homeTab === 'mine' && isGoogleUser()) {
                 const myChaps = chapters
                     .filter(c => isItemOwner(c))
@@ -1429,6 +1418,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                 myChapsSection.classList.add('hidden');
             }
         }
+        window.renderHome = renderHome;
 
         // Mở trang chi tiết truyện
         window.openStoryDetail = function(storyId) {
@@ -1481,7 +1471,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                 statusBadge.className = 'hidden';
             }
 
-            // Hiện nút Thêm chương cho Chủ web, Tác giả của truyện, hoặc khi chưa gắn đám mây (chế độ cục bộ)
             const btnAddChap = document.getElementById('btn-add-chapter');
             const canAddChapter = !cloudConnected || isAdmin() || isItemOwner(story);
             btnAddChap.classList.toggle('hidden', !canAddChapter);
@@ -1619,7 +1608,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         };
 
-        // Lưu tiến độ đọc dở (IndexedDB + Đám mây theo tài khoản)
+        // Lưu tiến độ đọc dở
         function saveReadingProgress(scrollPercent) {
             if (!activeStoryId || !activeChapterId) return;
             const chap = chapters.find(c => c.id === activeChapterId);
@@ -1686,7 +1675,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             window.openModal('modal-add-story');
         };
 
-        // Xử lý đăng truyện mới (Tự duyệt nếu là Chủ web, còn lại ở trạng thái chờ duyệt)
+        // Xử lý đăng truyện mới
         window.handleCreateStory = async function(e) {
             e.preventDefault();
             if (cloudConnected && !isGoogleUser()) {
@@ -2021,4 +2010,140 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         };
 
-        // Xuất file sao lưu dữ liệu (.json)
+        // =========================================================================
+        // SAO LƯU & KHÔI PHỤC DỮ LIỆU (.json)
+        // =========================================================================
+        window.exportBackup = function() {
+            try {
+                const payload = {
+                    exportedAt: new Date().toISOString(),
+                    stories,
+                    chapters,
+                    readingProgress
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `tu-truyen-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                showToast('Đã tải xuống file sao lưu JSON!');
+            } catch (err) {
+                console.error('Lỗi sao lưu:', err);
+                showToast('Không thể tạo file sao lưu.');
+            }
+        };
+
+        window.importBackup = async function(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                if (Array.isArray(parsed.stories)) {
+                    stories = parsed.stories;
+                    await StandaloneDB.bulkPut('stories', stories);
+                }
+                if (Array.isArray(parsed.chapters)) {
+                    chapters = parsed.chapters;
+                    await StandaloneDB.bulkPut('chapters', chapters);
+                }
+                if (parsed.readingProgress && typeof parsed.readingProgress === 'object') {
+                    readingProgress = parsed.readingProgress;
+                    await StandaloneDB.bulkPut('progress', Object.values(readingProgress));
+                }
+                refreshAllUI();
+                showToast('Đã khôi phục dữ liệu thành công!');
+            } catch (err) {
+                console.error('Lỗi khôi phục:', err);
+                showToast('File sao lưu không hợp lệ.');
+            } finally {
+                event.target.value = '';
+            }
+        };
+
+        // =========================================================================
+        // ĐIỀU KHIỂN MODAL & CÀI ĐẶT GIAO DIỆN ĐỌC
+        // =========================================================================
+        window.openModal = function(modalId) {
+            const el = document.getElementById(modalId);
+            if (el) el.classList.remove('hidden');
+        };
+
+        window.closeModal = function(modalId) {
+            const el = document.getElementById(modalId);
+            if (el) el.classList.add('hidden');
+        };
+
+        window.setTheme = function(theme, persist = true) {
+            if (theme === 'sepia') {
+                root.removeAttribute('data-theme');
+            } else {
+                root.setAttribute('data-theme', theme);
+            }
+            ['light', 'sepia', 'dark'].forEach(t => {
+                const btn = document.getElementById(`btn-${t}`);
+                if (btn) btn.classList.toggle('active', t === theme);
+            });
+            if (persist) StandaloneDB.put('settings', { key: 'theme', value: theme });
+        };
+
+        window.setFont = function(fontType, persist = true) {
+            const isSerif = fontType === 'serif';
+            root.style.setProperty('--font-family', isSerif ? "'Lora', Georgia, serif" : "'Be Vietnam Pro', sans-serif");
+            const btnSerif = document.getElementById('btn-serif');
+            const btnSans = document.getElementById('btn-sans');
+            if (btnSerif) btnSerif.classList.toggle('bg-current/10', isSerif);
+            if (btnSans) btnSans.classList.toggle('bg-current/10', !isSerif);
+            if (persist) StandaloneDB.put('settings', { key: 'font', value: fontType });
+        };
+
+        function applyFontSize(size, persist = true) {
+            currentFontSize = Math.min(28, Math.max(14, Number(size) || 18));
+            root.style.setProperty('--font-size', `${currentFontSize}px`);
+            const display = document.getElementById('size-display');
+            if (display) display.textContent = currentFontSize;
+            if (persist) StandaloneDB.put('settings', { key: 'fontSize', value: currentFontSize });
+        }
+
+        window.changeFontSize = function(delta) {
+            applyFontSize(currentFontSize + delta, true);
+        };
+
+        window.scrollToTop = function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Đóng/mở bảng Cài đặt giao diện
+        const settingsPanel = document.getElementById('settings-panel');
+        const toggleSettingsBtn = document.getElementById('toggle-settings');
+        const closeSettingsBtn = document.getElementById('close-settings');
+
+        if (toggleSettingsBtn && settingsPanel) {
+            toggleSettingsBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                settingsPanel.classList.toggle('hidden');
+            });
+        }
+        if (closeSettingsBtn && settingsPanel) {
+            closeSettingsBtn.addEventListener('click', () => {
+                settingsPanel.classList.add('hidden');
+            });
+        }
+        document.addEventListener('click', (e) => {
+            if (settingsPanel && !settingsPanel.classList.contains('hidden')) {
+                if (!settingsPanel.contains(e.target) && e.target !== toggleSettingsBtn && !toggleSettingsBtn.contains(e.target)) {
+                    settingsPanel.classList.add('hidden');
+                }
+            }
+        });
+
+        // Khởi chạy ứng dụng
+        loadStandaloneData();
+        initCloud();
+    </script>
+</body>
+</html>
