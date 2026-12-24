@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tủ Truyện Online - Xin Hãy Sống Cho Đến Lúc Bình Minh</title>
+    <title>Tủ Truyện Online - Thư Viện Truyện Cộng Đồng</title>
     <!-- Tải Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tải Google Fonts: Lora (có chân, hợp truyện) và Be Vietnam Pro (không chân, sạch sẽ) -->
+    <!-- Tải bộ 8 Google Fonts hỗ trợ tiếng Việt đầy đủ cho trình đọc -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
     
     <style>
         /* Định nghĩa các biến màu cho 3 chế độ đọc */
@@ -23,7 +23,7 @@
             --card-bg: #FAF5E8;
             --font-family: 'Lora', Georgia, serif;
             --font-size: 18px;
-            --line-height: 1.75;
+            --line-height: 1.8;
         }
 
         [data-theme="dark"] {
@@ -72,7 +72,7 @@
         .settings-panel {
             background-color: var(--panel-bg);
             border: 1px solid var(--border-color);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
         }
 
         .story-content {
@@ -105,7 +105,20 @@
         }
         .theme-btn.active {
             border-color: var(--accent-color);
-            transform: scale(1.05);
+            transform: scale(1.04);
+        }
+
+        .font-choice-btn {
+            border: 1.5px solid var(--border-color);
+            transition: all 0.15s;
+        }
+        .font-choice-btn.active {
+            border-color: var(--accent-color);
+            background-color: rgba(139, 38, 53, 0.12);
+            font-weight: 600;
+        }
+        [data-theme="dark"] .font-choice-btn.active {
+            background-color: rgba(200, 75, 49, 0.22);
         }
     </style>
 </head>
@@ -119,7 +132,6 @@
     <!-- Header điều hướng -->
     <header class="reader-header sticky top-0 z-40 w-full px-3 py-3 sm:px-6 flex items-center justify-between gap-2 transition-colors duration-300">
         <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-            <!-- Nút quay lại Trang chủ / Tủ truyện -->
             <button id="btn-home" onclick="showView('home')" class="p-2 -ml-1 rounded-lg hover:bg-current/10 transition-colors hidden flex-shrink-0" title="Về Tủ truyện">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
@@ -132,7 +144,7 @@
         </div>
         
         <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-            <!-- Nút Bảng Duyệt Bài (chỉ hiện với Chủ web trinhtrunghai0611@gmail.com) -->
+            <!-- Nút Bảng Duyệt Bài (chỉ hiện với Chủ web) -->
             <button id="btn-admin-panel" onclick="openAdminView()" class="hidden relative flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-amber-600 text-white hover:bg-amber-700 transition-colors" title="Bảng kiểm duyệt của Chủ web">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -172,13 +184,13 @@
         </div>
     </header>
 
-    <!-- Thông báo nhanh (Toast) thay thế cho alert() -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-lg accent-bg opacity-0 pointer-events-none transition-all duration-300">
+    <!-- Thông báo nhanh (Toast) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-lg accent-bg opacity-0 pointer-events-none transition-all duration-300 text-center max-w-[90vw]">
         Đã lưu tiến độ đọc
     </div>
 
-    <!-- Bảng cài đặt (ẩn mặc định) -->
-    <div id="settings-panel" class="settings-panel fixed top-16 right-4 z-50 w-72 rounded-2xl p-5 hidden transition-all duration-200">
+    <!-- Bảng cài đặt giao diện & 8 phông chữ -->
+    <div id="settings-panel" class="settings-panel fixed top-16 right-4 z-50 w-80 max-w-[calc(100vw-2rem)] max-h-[82vh] overflow-y-auto rounded-2xl p-5 hidden transition-all duration-200">
         <div class="flex justify-between items-center mb-4">
             <h2 class="font-semibold text-sm">Tùy chỉnh trang đọc</h2>
             <button id="close-settings" class="opacity-60 hover:opacity-100 p-1">
@@ -188,6 +200,7 @@
             </button>
         </div>
 
+        <!-- Màu nền -->
         <div class="mb-5">
             <label class="block text-xs opacity-75 mb-2">Màu nền</label>
             <div class="grid grid-cols-3 gap-2">
@@ -197,19 +210,37 @@
             </div>
         </div>
 
+        <!-- 8 Phông chữ đọc truyện -->
         <div class="mb-5">
-            <label class="block text-xs opacity-75 mb-2">Phông chữ đọc truyện</label>
+            <label class="block text-xs opacity-75 mb-2">Phông chữ đọc truyện (8 kiểu)</label>
             <div class="grid grid-cols-2 gap-2">
-                <button onclick="setFont('serif')" id="btn-serif" class="py-2 px-3 rounded-lg border border-current/20 text-xs font-serif bg-current/10">Có chân (Lora)</button>
-                <button onclick="setFont('sans')" id="btn-sans" class="py-2 px-3 rounded-lg border border-current/20 text-xs font-sans">Không chân</button>
+                <button onclick="setFont('lora')" id="btn-font-lora" class="font-choice-btn active py-2 px-2.5 rounded-lg text-xs text-left truncate" style="font-family: 'Lora', serif;">Lora (Sách cổ điển)</button>
+                <button onclick="setFont('merriweather')" id="btn-font-merriweather" class="font-choice-btn py-2 px-2.5 rounded-lg text-xs text-left truncate" style="font-family: 'Merriweather', serif;">Merriweather</button>
+                <button onclick="setFont('notoserif')" id="btn-font-notoserif" class="font-choice-btn py-2 px-2.5 rounded-lg text-xs text-left truncate" style="font-family: 'Noto Serif', serif;">Noto Serif (In ấn)</button>
+                <button onclick="setFont('playfair')" id="btn-font-playfair" class="font-choice-btn py-2 px-2.5 rounded-lg text-xs text-left truncate" style="font-family: 'Playfair Display', serif;">Playfair Thanh lịch</button>
+                <button onclick="setFont('bevietnam')" id="btn-font-bevietnam" class="font-choice-btn py-2 px-2.5 rounded-lg text-xs text-left truncate" style="font-family: 'Be Vietnam Pro', sans-serif;">Be Vietnam Pro</button>
+                <button onclick="setFont('roboto')" id="btn-font-roboto" class="font-choice-btn py-2 px-2.5 rounded-lg text-xs text-left truncate" style="font-family: 'Roboto', sans-serif;">Roboto (Rõ nét)</button>
+                <button onclick="setFont('nunito')" id="btn-font-nunito" class="font-choice-btn py-2 px-2.5 rounded-lg text-xs text-left truncate" style="font-family: 'Nunito', sans-serif;">Nunito (Mềm mại)</button>
+                <button onclick="setFont('mono')" id="btn-font-mono" class="font-choice-btn py-2 px-2.5 rounded-lg text-xs text-left truncate" style="font-family: 'JetBrains Mono', monospace;">Máy đánh chữ</button>
             </div>
         </div>
 
-        <div class="mb-2">
+        <!-- Cỡ chữ -->
+        <div class="mb-5">
             <label class="block text-xs opacity-75 mb-2">Cỡ chữ (<span id="size-display">18</span>px)</label>
             <div class="flex items-center gap-3">
                 <button onclick="changeFontSize(-1)" class="flex-1 py-2 rounded-lg border border-current/20 hover:bg-current/10 font-medium text-sm">A-</button>
                 <button onclick="changeFontSize(1)" class="flex-1 py-2 rounded-lg border border-current/20 hover:bg-current/10 font-medium text-base">A+</button>
+            </div>
+        </div>
+
+        <!-- Giãn dòng -->
+        <div>
+            <label class="block text-xs opacity-75 mb-2">Giãn dòng</label>
+            <div class="grid grid-cols-3 gap-2">
+                <button onclick="setLineHeight('1.55')" id="btn-lh-155" class="font-choice-btn py-1.5 rounded-lg text-xs">Gọn</button>
+                <button onclick="setLineHeight('1.8')" id="btn-lh-18" class="font-choice-btn active py-1.5 rounded-lg text-xs">Vừa</button>
+                <button onclick="setLineHeight('2.1')" id="btn-lh-21" class="font-choice-btn py-1.5 rounded-lg text-xs">Thoáng</button>
             </div>
         </div>
     </div>
@@ -222,7 +253,7 @@
         <div id="cloud-setup-notice" class="hidden mb-6 p-4 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-xs sm:text-sm leading-relaxed">
             <div class="font-semibold mb-1">Chưa kết nối máy chủ đám mây dùng chung</div>
             <p class="opacity-85">
-                Hiện web đang lưu dữ liệu cục bộ trên trình duyệt này. Để mọi người trên các thiết bị khác cùng đọc truyện đã duyệt và đăng nhập bằng Google, Chủ web hãy dán thông tin cấu hình vào biến <code class="px-1.5 py-0.5 rounded bg-current/10 font-mono text-xs">CUSTOM_FIREBASE_CONFIG</code> trong file <code class="px-1.5 py-0.5 rounded bg-current/10 font-mono text-xs">index.html</code> theo file hướng dẫn đi kèm.
+                Hiện web đang lưu dữ liệu cục bộ trên trình duyệt này. Để mọi người trên các thiết bị khác cùng đọc truyện đã duyệt và đăng nhập bằng Google, Chủ web hãy dán thông tin cấu hình vào biến <code class="px-1.5 py-0.5 rounded bg-current/10 font-mono text-xs">CUSTOM_FIREBASE_CONFIG</code> trong file <code class="px-1.5 py-0.5 rounded bg-current/10 font-mono text-xs">index.html</code>.
             </p>
         </div>
 
@@ -245,7 +276,7 @@
             </div>
         </div>
 
-        <!-- Thanh Tab lọc (Công khai / Truyện của tôi) & Ô tìm kiếm -->
+        <!-- Thanh Tab lọc & Ô tìm kiếm -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6">
             <div class="flex items-center gap-2">
                 <button id="tab-home-public" onclick="switchHomeTab('public')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium accent-bg transition-all">
@@ -265,7 +296,7 @@
 
         <!-- Danh sách truyện -->
         <div id="story-list" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <!-- Nội dung sẽ được render bằng JS -->
+            <!-- Render bằng JS -->
         </div>
 
         <!-- Danh sách chương đã gửi (chỉ hiện trong tab Bài đăng của tôi) -->
@@ -281,23 +312,37 @@
     <section id="view-story" class="flex-grow w-full max-w-3xl mx-auto px-4 py-8 sm:px-6 hidden">
         <div class="surface-card rounded-2xl p-6 sm:p-8 mb-6">
             <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
-                <div>
+                <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span id="detail-genre" class="inline-block text-xs font-medium px-2.5 py-1 rounded-full border border-current/20 opacity-80">Linh dị</span>
+                        <span id="detail-genre" class="inline-block text-xs font-medium px-2.5 py-1 rounded-full border border-current/20 opacity-80">Truyện chữ</span>
                         <span id="detail-status-badge" class="hidden text-xs font-medium px-2.5 py-1 rounded-full"></span>
                     </div>
                     <h2 id="detail-title" class="text-2xl sm:text-3xl font-bold reader-font leading-tight">Tên truyện</h2>
                     <p id="detail-author" class="text-sm opacity-75 mt-1">Tác giả: Đang cập nhật</p>
                     <p id="detail-submitter" class="text-xs opacity-60 mt-0.5"></p>
                 </div>
-                <button id="btn-add-chapter" onclick="openAddChapterModal()" class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium accent-bg hover:opacity-90 transition-opacity flex-shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                    </svg>
-                    Thêm chương mới
-                </button>
+                <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                    <button id="btn-add-chapter" onclick="openAddChapterModal()" class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium accent-bg hover:opacity-90 transition-opacity">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        Thêm chương
+                    </button>
+                    <button id="btn-edit-story" onclick="openEditStoryModal(activeStoryId)" class="hidden flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-current/25 hover:bg-current/5 transition-colors" title="Chỉnh sửa tên truyện, tác giả, thể loại, mô tả">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                        Sửa truyện
+                    </button>
+                    <button id="btn-delete-story" onclick="openDeleteModal('story', activeStoryId)" class="hidden flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-medium border border-red-500/40 text-red-600 hover:bg-red-500/10 transition-colors" title="Xóa vĩnh viễn bộ truyện này">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                        Xóa
+                    </button>
+                </div>
             </div>
-            <p id="detail-desc" class="text-sm sm:text-base opacity-85 leading-relaxed mb-6">Mô tả truyện...</p>
+            <p id="detail-desc" class="text-sm sm:text-base opacity-85 leading-relaxed mb-6 whitespace-pre-line">Mô tả truyện...</p>
             <div class="flex flex-wrap gap-3">
                 <button id="btn-continue-reading" onclick="continueReadingCurrentStory()" class="px-5 py-2.5 rounded-xl text-sm font-semibold accent-bg hover:opacity-90 transition-opacity">
                     Đọc từ đầu
@@ -309,7 +354,7 @@
             <h3 class="text-lg font-bold reader-font">Danh sách chương (<span id="detail-chap-count">0</span>)</h3>
         </div>
         <div id="chapter-list" class="flex flex-col gap-2.5">
-            <!-- Danh sách chương render bằng JS -->
+            <!-- Render bằng JS -->
         </div>
     </section>
 
@@ -317,21 +362,27 @@
     <!-- MÀN HÌNH 3: TRÌNH ĐỌC TRUYỆN               -->
     <!-- ========================================== -->
     <main id="view-reader" class="flex-grow w-full max-w-2xl mx-auto px-5 py-8 sm:px-8 sm:py-12 hidden">
-        <!-- Thanh thông tin chương & nút quay lại -->
         <div class="text-center mb-10 pb-6 border-b border-current/15">
             <p id="reader-story-title" onclick="openStoryDetail(activeStoryId)" class="text-xs sm:text-sm uppercase tracking-[0.2em] accent-text font-semibold mb-2 cursor-pointer hover:underline">Tên Truyện</p>
             <h2 id="reader-chapter-title" class="text-2xl sm:text-3xl font-bold reader-font leading-snug">Tên Chương</h2>
             <p id="resume-badge" class="hidden mt-3 inline-block text-xs px-3 py-1 rounded-full bg-current/10 opacity-85">
                 Đã tự động đưa bạn về vị trí đọc dở
             </p>
+            <!-- Công cụ sửa/xóa nhanh cho Chủ web ngay trên trang đọc -->
+            <div id="reader-admin-actions" class="hidden mt-4 flex items-center justify-center gap-2">
+                <button onclick="openEditChapterModal(activeChapterId)" class="px-3 py-1.5 rounded-lg border border-current/25 text-xs font-medium hover:bg-current/5 transition-colors">
+                    ✎ Sửa chương này
+                </button>
+                <button onclick="openDeleteModal('chapter', activeChapterId)" class="px-3 py-1.5 rounded-lg border border-red-500/40 text-red-600 text-xs font-medium hover:bg-red-500/10 transition-colors">
+                    🗑 Xóa chương này
+                </button>
+            </div>
         </div>
 
-        <!-- Nội dung chương -->
         <article id="reader-content" class="story-content">
-            <!-- Đoạn văn render bằng JS -->
+            <!-- Nội dung chương render bằng JS -->
         </article>
 
-        <!-- Điều hướng chuyển chương ở cuối trang -->
         <div class="mt-14 pt-8 border-t border-current/15 flex flex-col items-center gap-5">
             <p id="reader-end-label" class="text-sm opacity-60">— Hết chương —</p>
             <div class="flex flex-wrap items-center justify-center gap-3 w-full">
@@ -358,15 +409,14 @@
         <div class="surface-card rounded-2xl p-6 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-600 text-white mb-2">Quyền Chủ Web</span>
-                <h2 class="text-2xl font-bold reader-font">Bảng Kiểm Duyệt Nội Dung</h2>
-                <p class="text-xs sm:text-sm opacity-75 mt-1">Tài khoản quản trị: <strong class="font-mono">trinhtrunghai0611@gmail.com</strong>. Mọi truyện và chương do thành viên đăng đều cần bạn duyệt trước khi hiển thị công khai.</p>
+                <h2 class="text-2xl font-bold reader-font">Bảng Kiểm Duyệt &amp; Quản Lý</h2>
+                <p class="text-xs sm:text-sm opacity-75 mt-1">Tài khoản quản trị: <strong class="font-mono">trinhtrunghai0611@gmail.com</strong>. Bạn có thể duyệt, từ chối, chỉnh sửa hoặc xóa vĩnh viễn bất kỳ truyện và chương nào.</p>
             </div>
             <button onclick="showView('home')" class="px-4 py-2 rounded-xl border border-current/25 text-xs sm:text-sm font-medium hover:bg-current/5 flex-shrink-0">
                 ← Về Thư viện
             </button>
         </div>
 
-        <!-- Tab quản trị -->
         <div class="flex flex-wrap items-center gap-2 mb-6">
             <button id="admin-tab-stories" onclick="switchAdminTab('stories')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium accent-bg">
                 Truyện chờ duyệt (<span id="count-pending-stories">0</span>)
@@ -380,7 +430,7 @@
         </div>
 
         <div id="admin-content-list" class="flex flex-col gap-4">
-            <!-- Nội dung kiểm duyệt render bằng JS -->
+            <!-- Render bằng JS -->
         </div>
     </section>
 
@@ -394,7 +444,7 @@
                 <button onclick="closeModal('modal-add-story')" class="opacity-60 hover:opacity-100 p-1">✕</button>
             </div>
             <div id="story-approval-note" class="mb-4 p-3 rounded-xl bg-current/5 text-xs opacity-85">
-                Truyện bạn đăng sẽ được gửi tới Chủ web kiểm duyệt trước khi hiển thị công khai cho tất cả độc giả.
+                Truyện bạn đăng sẽ được gửi tới Chủ web kiểm duyệt trước khi hiển thị công khai.
             </div>
             <form id="form-add-story" onsubmit="handleCreateStory(event)" class="flex flex-col gap-4">
                 <div>
@@ -418,6 +468,42 @@
                 <div class="flex justify-end gap-2 mt-2">
                     <button type="button" onclick="closeModal('modal-add-story')" class="px-4 py-2 rounded-xl border border-current/20 text-sm hover:bg-current/5">Hủy</button>
                     <button type="submit" id="btn-submit-story" class="px-5 py-2 rounded-xl accent-bg text-sm font-medium hover:opacity-90">Gửi đăng truyện</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: SỬA THÔNG TIN TRUYỆN                -->
+    <!-- ========================================== -->
+    <div id="modal-edit-story" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="surface-card rounded-2xl w-full max-w-lg p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold reader-font">Chỉnh sửa thông tin truyện</h3>
+                <button onclick="closeModal('modal-edit-story')" class="opacity-60 hover:opacity-100 p-1">✕</button>
+            </div>
+            <form id="form-edit-story" onsubmit="handleUpdateStory(event)" class="flex flex-col gap-4">
+                <div>
+                    <label class="block text-xs font-medium opacity-80 mb-1">Tên truyện *</label>
+                    <input type="text" id="edit-story-title" required class="w-full px-3.5 py-2.5 rounded-xl border border-current/20 bg-transparent text-sm focus:outline-none focus:border-current/60">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium opacity-80 mb-1">Tác giả / Người dịch</label>
+                        <input type="text" id="edit-story-author" class="w-full px-3.5 py-2.5 rounded-xl border border-current/20 bg-transparent text-sm focus:outline-none focus:border-current/60">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium opacity-80 mb-1">Thể loại</label>
+                        <input type="text" id="edit-story-genre" class="w-full px-3.5 py-2.5 rounded-xl border border-current/20 bg-transparent text-sm focus:outline-none focus:border-current/60">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium opacity-80 mb-1">Giới thiệu ngắn</label>
+                    <textarea id="edit-story-desc" rows="4" class="w-full px-3.5 py-2.5 rounded-xl border border-current/20 bg-transparent text-sm focus:outline-none focus:border-current/60"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 mt-2">
+                    <button type="button" onclick="closeModal('modal-edit-story')" class="px-4 py-2 rounded-xl border border-current/20 text-sm hover:bg-current/5">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl accent-bg text-sm font-medium hover:opacity-90">Lưu thay đổi</button>
                 </div>
             </form>
         </div>
@@ -453,6 +539,38 @@
                 <div class="flex justify-end gap-2 mt-2">
                     <button type="button" onclick="closeModal('modal-add-chapter')" class="px-4 py-2 rounded-xl border border-current/20 text-sm hover:bg-current/5">Hủy</button>
                     <button type="submit" id="btn-submit-chapter" class="px-5 py-2 rounded-xl accent-bg text-sm font-medium hover:opacity-90">Gửi đăng chương</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: SỬA CHƯƠNG (SỐ, TÊN & NỘI DUNG)     -->
+    <!-- ========================================== -->
+    <div id="modal-edit-chapter" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="surface-card rounded-2xl w-full max-w-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold reader-font">Chỉnh sửa chương</h3>
+                <button onclick="closeModal('modal-edit-chapter')" class="opacity-60 hover:opacity-100 p-1">✕</button>
+            </div>
+            <form id="form-edit-chapter" onsubmit="handleUpdateChapter(event)" class="flex flex-col gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium opacity-80 mb-1">Số thứ tự chương *</label>
+                        <input type="number" id="edit-chap-number" required min="1" class="w-full px-3.5 py-2.5 rounded-xl border border-current/20 bg-transparent text-sm focus:outline-none focus:border-current/60">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-medium opacity-80 mb-1">Tên chương *</label>
+                        <input type="text" id="edit-chap-title" required class="w-full px-3.5 py-2.5 rounded-xl border border-current/20 bg-transparent text-sm focus:outline-none focus:border-current/60">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium opacity-80 mb-1">Nội dung chương *</label>
+                    <textarea id="edit-chap-content" required rows="12" class="w-full px-3.5 py-2.5 rounded-xl border border-current/20 bg-transparent text-sm reader-font leading-relaxed focus:outline-none focus:border-current/60"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 mt-2">
+                    <button type="button" onclick="closeModal('modal-edit-chapter')" class="px-4 py-2 rounded-xl border border-current/20 text-sm hover:bg-current/5">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl accent-bg text-sm font-medium hover:opacity-90">Lưu thay đổi</button>
                 </div>
             </form>
         </div>
@@ -533,7 +651,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- MODAL: XÁC NHẬN XÓA (CHỦ WEB)              -->
+    <!-- MODAL: XÁC NHẬN XÓA                        -->
     <!-- ========================================== -->
     <div id="modal-confirm-delete" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 hidden">
         <div class="surface-card rounded-2xl w-full max-w-md p-6 shadow-2xl">
@@ -555,173 +673,29 @@
         import { getFirestore, doc, setDoc, updateDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =========================================================================
-        // 1. TÀI KHOẢN CHỦ WEB (QUYỀN DUYỆT TRUYỆN & CHƯƠNG)
+        // 1. TÀI KHOẢN CHỦ WEB (QUYỀN DUYỆT, SỬA & XÓA TRUYỆN/CHƯƠNG)
         // =========================================================================
         const ADMIN_EMAIL = 'trinhtrunghai0611@gmail.com';
 
         // =========================================================================
-        // 2. CẤU HÌNH MÁY CHỦ ĐÁM MÂY (Dành khi đưa lên GitHub Pages / tên miền riêng)
-        // Hãy thay thế chữ null bên dưới bằng đoạn cấu hình lấy từ Firebase Console
-        // (xem hướng dẫn chi tiết trong file huong_dan_tao_web_free.md).
+        // 2. CẤU HÌNH MÁY CHỦ ĐÁM MÂY (FIREBASE)
+        // QUAN TRỌNG: Khi cập nhật file này lên GitHub, hãy thay chữ null bên dưới
+        // bằng đoạn { apiKey: "...", ... } thật của bạn (copy từ file index.html cũ).
         // =========================================================================
-        const CUSTOM_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBya4WPzYyIfkJtICtJmxz8XV4-I5hzSOM",
-  authDomain: "web-doc-truyen-43d24.firebaseapp.com",
-  projectId: "web-doc-truyen-43d24",
-  storageBucket: "web-doc-truyen-43d24.firebasestorage.app",
-  messagingSenderId: "40976199448",
-  appId: "1:40976199448:web:5a267bafda4c819005f86d",
-  measurementId: "G-4X4994CYBG"
-};
+        const CUSTOM_FIREBASE_CONFIG = null;
 
-
-        // Dữ liệu mặc định (Chương 1 đã dịch) để luôn hiển thị ngay cả khi mở lần đầu
-        const DEFAULT_STORY = {
-            id: 'story-xin-hay-song',
-            title: 'Xin Hãy Sống Cho Đến Lúc Bình Minh',
-            author: 'Bản dịch cá nhân',
-            genre: 'Linh dị, Suy luận, Vô hạn lưu',
-            description: 'Nhân vật chính bước vào những phó bản kinh dị đầy bí ẩn thông qua thang máy, đối mặt với những quy tắc sinh tử để sống sót cho đến lúc bình minh.',
-            status: 'approved',
-            submittedByEmail: ADMIN_EMAIL,
-            submittedByName: 'Chủ Web',
-            createdAt: 1700000000000
-        };
-
-        const DEFAULT_CHAPTER_1 = {
-            id: 'chap-1-xin-hay-song',
-            storyId: 'story-xin-hay-song',
-            number: 1,
-            title: 'Chương 1: Trò chơi bắt đầu',
-            status: 'approved',
-            submittedByEmail: ADMIN_EMAIL,
-            submittedByName: 'Chủ Web',
-            createdAt: 1700000000000,
-            content: `Người chơi thân mến, ngay từ khoảnh khắc nhìn thấy chữ đầu tiên của câu chuyện này, bạn đã bước chân vào trò chơi rồi.
-Sống hay chết, tất cả đều phụ thuộc vào chính bạn.
-……
-“Tí tách, tí tách.”
-Thiệu Lan bị tiếng nước nhỏ giọt đánh thức, anh mở mắt ra.
-Anh mơ màng ngồi dậy, nhưng rồi bỗng khựng lại.
-Chiếc ghế sofa bên dưới cũ kỹ và bẩn thỉu, trên bề mặt da loang lổ những vết ố màu nâu sẫm, tỏa ra một mùi hôi thối khó tả.
-— Đây không phải ghế sofa của anh.
-Chậm rãi quay đầu lại, anh quan sát mọi thứ trong phòng khách.
-— Đây cũng không phải phòng khách nhà anh.
-Trước mắt là một căn nhà cũ đã có tuổi đời khá lâu, lớp vôi trắng trên tường bong tróc từng mảng, cũng bám đầy những vết bẩn màu nâu sẫm y hệt.
-Thiệu Lan ghé sát lại nhìn.
-Là người thường xuyên tiếp xúc với xác chết, anh lập tức nhận ra.
-Những vết này là máu khô và mỡ xác…
-Còn đối diện chiếc sofa là một bàn thờ tang nhỏ.
-Hai bên đặt đối xứng bó hoa cúc trắng và cúc vàng, bát hương cùng bánh trái cúng lễ đều đủ cả.
-Duy chỉ có vị trí đáng lẽ phải đặt di ảnh thì lại là một bể cá hình bầu dục.
-Dưới ánh sáng lờ mờ, có thể thấy bên trong bể có bốn con cá vàng nhỏ màu đỏ đang bơi lội.
-Ngoài trời hình như đang mưa, tiếng mưa rơi rả rích, tấm kính cửa sổ nhòe nhoẹt vệt nước phản chiếu khuôn mặt tái nhợt của Thiệu Lan.
-Anh là nhân viên ghi sổ, làm việc ở quầy lễ tân của nhà tang lễ.
-Rạng sáng hôm qua sau khi tan làm, anh bỗng lên cơn sốt, uống thuốc xong liền mơ màng ngủ thiếp đi trên ghế sofa ở phòng trọ.
-Tỉnh dậy đã thấy mình ở đây.
-Đây rốt cuộc là chỗ quái nào thế?
-Trong phòng có nhiều dấu vết giết người đến vậy, chẳng lẽ anh bị một kẻ sát nhân bắt cóc sao?
-Bất chợt, trong căn phòng tĩnh lặng vang lên một tiếng "cạch".
-Thiệu Lan giật mình quay phắt đầu lại.
-Ở góc phòng, một con cú mèo bằng gỗ bật ra từ chiếc đồng hồ để bàn.
-Loại đồng hồ kiểu cũ này, cứ đến đúng giờ chẵn là con cú mèo sẽ bật ra báo giờ.
-Lúc này là đúng bốn giờ sáng, con cú mèo bật ra, thế nhưng âm thanh nó phát ra lại không phải tiếng báo giờ, mà là…
-“Trò chơi bắt đầu! Trò chơi bắt đầu!”
-Trò chơi?
-Thiệu Lan hơi sững người.
-Nói xong hai câu đó, con cú mèo theo lực lò xo thụt ngược vào trong.
-Đúng lúc ấy, cánh cửa chống trộm cách đó không xa vang lên tiếng "cạch" mở khóa.
-Có người vào à?
-Trong chớp mắt, Thiệu Lan lăn khỏi sofa, chui tọt vào khoảng trống giữa gầm ghế và sàn nhà.
-Gầm ghế khá cao, vừa vặn đủ chỗ cho anh, nhưng Thiệu Lan vẫn phải nằm rạp hẳn xuống, áp sát mặt lên nền nhà.
-Trên sàn có những vết khắc lồi lõm, Thiệu Lan đưa tay ra, lần mò nhận biết bằng cảm giác.
-“Quy tắc”.
-Hai chữ này bị ai đó dùng dao nhỏ khắc xiêu vẹo lên sàn, đường khắc ửng đỏ, thoang thoảng mùi tanh ngọt, giống như dính máu.
-Thiệu Lan sờ soạng sang bên cạnh, không còn chữ nào khác nữa.
-Tiếng bước chân tiến lại gần, Thiệu Lan vội vàng rụt tay về.
-Anh nín thở, nhìn ra qua khe hở dưới gầm ghế…
-Anh thấy một đôi giày vải thêu hoa màu đỏ kiểu cũ dừng lại ngay trước mặt mình.
-Đế giày đỏ rực, còn phần mu bàn chân lộ ra lại trắng bệch ngả xanh.
-Lông tơ trên người Thiệu Lan dựng đứng cả lên.
-May thay, đôi giày thêu đỏ không dừng lại trước mặt anh quá lâu. Vài giây sau, chủ nhân của nó xoay người đi sâu vào bên trong.
-Đèn bếp lập tức bật sáng, tiếng xoong nồi bát đĩa va chạm lạch cạch, rồi "bụp" một tiếng, cửa tủ lạnh bị kéo ra.
-Mùi hôi kỳ quái trong không khí lập tức nồng nặc hơn hẳn. Thiệu Lan khịt mũi, cơn sốt khiến mũi bị nghẹt làm ảnh hưởng đến khứu giác của anh.
-Anh hơi nhô đầu ra khỏi khe gầm sofa, cẩn thận nhìn về phía nhà bếp.
-Xuyên qua khoảng trống giữa chân bàn và mớ đồ đạc lộn xộn, vừa khéo thấy được một góc tủ lạnh.
-Trong ngăn đá đóng đầy tuyết trắng, chất kín một tủ thịt đông lạnh.
-Khoan đã…
-Thiệu Lan chớp mạnh mắt.
-Anh không nhìn nhầm.
-Lẫn trong đống thịt đông kia, kẹp một cái đầu người đen sạm, phủ đầy băng giá.
-Giây tiếp theo, cửa tủ lạnh đóng sầm lại.
-Cửa bếp cũng khép kín, bên trong vang lên tiếng băm thịt "cồm cộp".
-Trong phòng khách chỉ còn lại tiếng mưa, Thiệu Lan nghe rõ tiếng thở dồn dập của chính mình.
-Rõ ràng, đây là nhà của một kẻ giết người điên loạn.
-Anh bị đưa vào đây trong lúc ngủ say mà chẳng hề hay biết, nhưng kỳ lạ là kẻ sát nhân dường như không hề biết anh đang ở đây.
-Đó là chuyện tốt, đồng nghĩa với việc anh có thể tranh thủ chạy trốn ngay.
-Thiệu Lan nhanh chóng bò ra khỏi gầm ghế, tháo giày xách trên tay, chỉ đi tất rồi chạy về phía cửa chống trộm bên tay trái.
-Thế nhưng, đúng lúc đó, cửa phòng ngủ bỗng bật mở.
-Một bóng đen lao ra từ trong phòng, đâm sầm thẳng vào người Thiệu Lan.
-“Á á, xin lỗi, xin lỗi!”
-Bóng đen dừng lại, có chút hoảng hốt đỡ lấy Thiệu Lan.
-Đó là một cậu con trai rất cao to, mặc chiếc áo ba lỗ thể thao màu trắng, vai rộng, cơ bắp tay cuồn cuộn rõ nét, thoáng nhìn vóc dáng đúng chuẩn trai lực lưỡng.
-Chỉ có điều, trên đầu là mái tóc ngủ xù lên như tổ quạ, cộng thêm đôi mắt cứ chớp liên hồi, khiến cậu ta dù đang ở trong bóng tối vẫn toát ra cái vẻ ngây thơ đến ngố tàu.
-Lúc này cậu ta đang cuống quýt xin lỗi loạn xạ cả lên.
-“Anh ơi, em xin lỗi, đội bóng bọn em đi liên hoan có uống chút rượu, chắc em đi nhầm nhà rồi, em không phải người xấu đâu, đây là thẻ sinh viên của em…”
-Cậu con trai giơ lên một tấm thẻ sinh viên, trên đó ghi dòng chữ “Tưởng Minh Nhiên — Khoa Thể thao Thành tích cao, Đại học Thể dục Thể thao XX”.
-Tưởng Minh Nhiên vẫn đang đỏ mặt tía tai giải thích, còn sắc mặt Thiệu Lan thì đã biến đổi.
-Anh nghe thấy tiếng băm thịt trong bếp sau lưng đã ngừng từ lúc nào.
-“Vào trong!”
-Thiệu Lan tóm lấy Tưởng Minh Nhiên lôi tuột vào phòng ngủ, rồi tiện tay khóa trái cửa lại.
-Khoảnh khắc nhìn rõ đồ đạc bày biện trong phòng ngủ, mắt Thiệu Lan chợt khựng lại.
-Ở đây vậy mà cũng bày một bàn thờ tang và chiếc đồng hồ cú mèo y hệt ngoài phòng khách, trong bể cá cũng có bốn con cá vàng nhỏ màu đỏ đang thong thả bơi lội.
-“Báo công an đi.” Thiệu Lan nói gấp gáp.
-“Báo… báo công an á?” Tưởng Minh Nhiên ngơ ngác ra mặt.
-“Trong tủ lạnh nhà bếp có xác chết.” Thiệu Lan nói ngắn gọn.
-Tưởng Minh Nhiên trợn tròn mắt, đảo mắt nhìn kỹ khuôn mặt Thiệu Lan một lượt, xác nhận anh tuyệt đối không nói đùa xong liền tái mét mặt mày.
-Cậu vội sờ túi quần, tiếc rằng cũng giống Thiệu Lan, điện thoại của cậu đã biến mất.
-Sắc mặt Thiệu Lan trở nên khó coi, anh nấp ra sau cửa, ra hiệu im lặng cho Tưởng Minh Nhiên.
-Tiếng bước chân từ xa tiến lại gần, đế giày chạm xuống sàn nhà phát ra những tiếng động khe khẽ.
-Tưởng Minh Nhiên bắt chước Thiệu Lan nằm rạp xuống đất, ghé mắt nhìn ra ngoài qua khe cửa —
-Một đôi giày vải thêu hoa màu đỏ kiểu cũ đang dừng ngay ngoài cửa cách đó không xa.
-Tưởng Minh Nhiên cảm thấy tim như nhảy lên tận cổ họng, chẳng dám phát ra dù chỉ một tiếng động nhỏ.
-Chủ nhân đôi giày thêu không phát ra bất kỳ âm thanh nào, cứ thế lặng lẽ đứng im ngoài cửa.
-Nhìn qua khe cửa có thể thấy đôi giày thêu đỏ ấy bỗng lùi lại một bước.
-Thiệu Lan nhận ra trước tiên kẻ bên ngoài định làm gì, anh lập tức né sang một bên, đứng ép sát vào tường, đồng thời vươn tay kéo Tưởng Minh Nhiên.
-Thế nhưng đã quá muộn.
-Tưởng Minh Nhiên chưa kịp đứng dậy, một con mắt đã bất thình lình xuất hiện ngay khe cửa trước mặt cậu.
-Người phụ nữ bên ngoài đã nằm rạp xuống, xuyên qua khe cửa, mắt cô ta nhìn thẳng vào mắt Tưởng Minh Nhiên.
-Da gà khắp người Tưởng Minh Nhiên nổi rần rần.
-Con mắt đó rất to, trong hốc mắt trống trải gần như chỉ toàn lòng trắng, chỗ đáng lẽ là con ngươi đen nhánh nay chỉ còn lại một chấm nhỏ màu xám nhạt, xung quanh chằng chịt tia máu.
-Tưởng Minh Nhiên định bật dậy nhưng bị Thiệu Lan đè chặt lại.
-Thiệu Lan ra hiệu bằng tay cho Tưởng Minh Nhiên — Đừng nhúc nhích.
-Đó là nửa phút dài đằng đẵng đến cực độ. Tưởng Minh Nhiên không dám thở, không dám phát ra bất kỳ tiếng động nào, thậm chí không dám chớp mắt.
-Nửa phút sau, con mắt ấy biến mất khỏi khe cửa.
-Thiệu Lan thở phào một hơi dài, mấp máy môi không thành tiếng nói với Tưởng Minh Nhiên bốn chữ.
-Tưởng Minh Nhiên đọc hiểu được, Thiệu Lan nói là: “Cô ta không thấy.”
-Giác mạc trong con mắt ấy đã thoái hóa hoàn toàn, không thể nhìn thấy bất cứ thứ gì.
-Hành động vừa rồi chỉ là một phép thử, chỉ cần Tưởng Minh Nhiên hoảng sợ mà phát ra dù chỉ một tiếng động nhỏ, cậu đã chết chắc rồi.
-Đôi giày thêu đỏ lại xuất hiện trước khe cửa, người phụ nữ đứng dậy.
-Cô ta dường như đang do dự không biết nên đẩy cửa vào hay quay lại nhà bếp.
-Đúng lúc này.
-“Cọt kẹt——”
-Cửa phòng ngủ bên cạnh bỗng mở ra.
-Trong căn nhà này vậy mà còn có người thứ tư!
-Một đôi giày vải lọt vào tầm mắt của Thiệu Lan và Tưởng Minh Nhiên.
-Người thứ tư có vẻ là một ông lão.
-Chân cẳng ông lão trông không được tốt lắm, lúc đi lê theo một bên chân, bước đi run rẩy rụt rè.
-Thiệu Lan và Tưởng Minh Nhiên trơ mắt nhìn ông lão đi đến trước mặt đôi giày thêu đỏ kia.
-“Đây là đâu thế…” Giọng ông lão vừa hoảng sợ vừa hoang mang, “Cô là ai…”
-Giọng nói khàn đặc đột ngột im bặt.
-Trước khi Thiệu Lan và Tưởng Minh Nhiên kịp phản ứng, một tiếng xương gãy giòn tan vang lên trong không khí, ngay sau đó, ông lão đổ sầm xuống sàn nhà.
-Cổ ông bị bẻ ngoặt thành một góc kỳ dị, khuôn mặt hướng thẳng về phía khe cửa.
-Trên gương mặt già nua, các đường nét vặn vẹo biến dạng, hai mắt trợn trừng hết cỡ.
-Cứ như thể ông vừa nhìn thấy thứ gì đó vô cùng kinh khủng.
-Tưởng Minh Nhiên theo bản năng định mở cửa xông ra.
-Thiệu Lan giữ chặt lấy cậu.
-Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh ngắt như băng.
-“Không kịp nữa rồi.” Thiệu Lan lắc đầu, ra hiệu bằng tay.
-“Ông ấy chết rồi.”`
+        // =========================================================================
+        // DANH SÁCH 8 PHÔNG CHỮ HỖ TRỢ TIẾNG VIỆT
+        // =========================================================================
+        const FONT_MAP = {
+            lora: "'Lora', Georgia, serif",
+            merriweather: "'Merriweather', Georgia, serif",
+            notoserif: "'Noto Serif', Georgia, serif",
+            playfair: "'Playfair Display', Georgia, serif",
+            bevietnam: "'Be Vietnam Pro', sans-serif",
+            roboto: "'Roboto', sans-serif",
+            nunito: "'Nunito', sans-serif",
+            mono: "'JetBrains Mono', monospace"
         };
 
         // =========================================================================
@@ -808,6 +782,23 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                 }
             },
 
+            // Đồng bộ toàn bộ bảng (xóa dữ liệu cũ đã bị xóa trên đám mây)
+            async replaceAll(storeName, items) {
+                try {
+                    const db = await this.open();
+                    return await new Promise((resolve, reject) => {
+                        const tx = db.transaction(storeName, 'readwrite');
+                        const store = tx.objectStore(storeName);
+                        store.clear();
+                        (items || []).forEach(item => store.put(item));
+                        tx.oncomplete = () => resolve();
+                        tx.onerror = () => reject(tx.error);
+                    });
+                } catch (err) {
+                    console.error('Lỗi đồng bộ bộ nhớ đệm:', err);
+                }
+            },
+
             async delete(storeName, key) {
                 try {
                     const db = await this.open();
@@ -823,10 +814,10 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         };
 
-        // Trạng thái ứng dụng
+        // Trạng thái ứng dụng (KHÔNG gắn cứng truyện hay chương mặc định nào)
         const root = document.documentElement;
-        let stories = [DEFAULT_STORY];
-        let chapters = [DEFAULT_CHAPTER_1];
+        let stories = [];
+        let chapters = [];
         let readingProgress = {};
         let activeView = 'home';
         let homeTab = 'public'; // 'public' | 'mine'
@@ -834,12 +825,15 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
         let activeStoryId = null;
         window.activeStoryId = null;
         let activeChapterId = null;
+        window.activeChapterId = null;
         let saveScrollTimer = null;
         let toastTimer = null;
         let currentFontSize = 18;
         let lastKnownScrollPercent = 0;
 
-        // Trạng thái thao tác duyệt / xóa của Chủ web
+        // Trạng thái thao tác sửa / duyệt / xóa
+        let editingStoryId = null;
+        let editingChapterId = null;
         let pendingRejectTarget = null;
         let pendingDeleteTarget = null;
 
@@ -853,7 +847,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
         let unsubscribeStories = null;
         let unsubscribeChapters = null;
 
-        // Hàm thoát ký tự HTML an toàn
         function escapeHtml(text) {
             if (text === null || text === undefined) return '';
             return String(text)
@@ -864,13 +857,16 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                 .replace(/'/g, '&#039;');
         }
 
-        // Các hàm kiểm tra quyền tài khoản
         function isGoogleUser() {
             return Boolean(currentUser && !currentUser.isAnonymous && currentUser.email);
         }
 
         function isAdmin() {
             return Boolean(isGoogleUser() && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+        }
+
+        function canManageContent() {
+            return isAdmin() || !cloudConnected;
         }
 
         function isItemOwner(item) {
@@ -893,7 +889,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             return isAdmin() || isItemOwner(chap);
         }
 
-        // Tải dữ liệu dự phòng từ IndexedDB khi mở web
+        // Tải dữ liệu dự phòng & cài đặt cá nhân từ IndexedDB
         async function loadStandaloneData() {
             try {
                 const [savedStories, savedChapters, savedProgress, savedSettings] = await Promise.all([
@@ -905,21 +901,17 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
 
                 savedSettings.forEach(item => {
                     if (item.key === 'theme' && item.value) window.setTheme(item.value, false);
-                    if (item.key === 'font' && item.value) window.setFont(item.value, false);
+                    if (item.key === 'font' && item.value) {
+                        // Tương thích ngược với cấu hình cũ ('serif' / 'sans')
+                        const mapped = item.value === 'serif' ? 'lora' : (item.value === 'sans' ? 'bevietnam' : item.value);
+                        window.setFont(mapped, false);
+                    }
                     if (item.key === 'fontSize' && item.value) applyFontSize(item.value, false);
+                    if (item.key === 'lineHeight' && item.value) window.setLineHeight(item.value, false);
                 });
 
-                if (savedStories.length > 0) {
-                    stories = savedStories.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                } else {
-                    await StandaloneDB.put('stories', DEFAULT_STORY);
-                }
-
-                if (savedChapters.length > 0) {
-                    chapters = savedChapters.sort((a, b) => (a.number || 0) - (b.number || 0));
-                } else {
-                    await StandaloneDB.put('chapters', DEFAULT_CHAPTER_1);
-                }
+                stories = savedStories.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                chapters = savedChapters.sort((a, b) => (a.number || 0) - (b.number || 0));
 
                 if (savedProgress.length > 0) {
                     savedProgress.forEach(p => {
@@ -934,7 +926,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         }
 
-        // Khởi tạo kết nối đám mây dùng chung (Firebase Auth + Firestore)
+        // Khởi tạo kết nối đám mây dùng chung (Firebase)
         async function initCloud() {
             const syncStatus = document.getElementById('sync-status');
             const setupNotice = document.getElementById('cloud-setup-notice');
@@ -994,7 +986,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         }
 
-        // Lắng nghe danh sách truyện & chương chung từ máy chủ đám mây
+        // Lắng nghe danh sách truyện & chương từ đám mây (KHÔNG tự tạo lại dữ liệu mặc định khi trống)
         function subscribePublicData() {
             if (!db) return;
             if (typeof __initial_auth_token !== 'undefined' && !currentUser) return;
@@ -1014,43 +1006,26 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                     ? (isAdmin() ? "Đám mây • Chủ Web" : "Đám mây • Đã đăng nhập")
                     : "Đám mây • Đọc công khai";
 
-                if (cloudStories.length === 0) {
-                    stories = [DEFAULT_STORY];
-                    if (isAdmin() || typeof __initial_auth_token !== 'undefined') {
-                        setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'stories', DEFAULT_STORY.id), DEFAULT_STORY)
-                            .catch(err => console.warn("Không thể khởi tạo truyện mẫu:", err));
-                    }
-                } else {
-                    stories = cloudStories.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    StandaloneDB.bulkPut('stories', stories);
-                }
+                stories = cloudStories.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                StandaloneDB.replaceAll('stories', stories);
                 refreshAllUI();
             }, (err) => {
                 console.error("Lỗi tải truyện đám mây:", err);
-                syncStatus.textContent = "Lỗi quyền đọc đám mây (Xem hướng dẫn Rules)";
+                syncStatus.textContent = "Lỗi quyền đọc đám mây";
             });
 
             unsubscribeChapters = onSnapshot(chaptersRef, (snapshot) => {
                 const cloudChapters = [];
                 snapshot.forEach(d => cloudChapters.push({ id: d.id, ...d.data() }));
 
-                if (cloudChapters.length === 0) {
-                    chapters = [DEFAULT_CHAPTER_1];
-                    if (isAdmin() || typeof __initial_auth_token !== 'undefined') {
-                        setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'chapters', DEFAULT_CHAPTER_1.id), DEFAULT_CHAPTER_1)
-                            .catch(err => console.warn("Không thể khởi tạo chương mẫu:", err));
-                    }
-                } else {
-                    chapters = cloudChapters.sort((a, b) => (a.number || 0) - (b.number || 0));
-                    StandaloneDB.bulkPut('chapters', chapters);
-                }
+                chapters = cloudChapters.sort((a, b) => (a.number || 0) - (b.number || 0));
+                StandaloneDB.replaceAll('chapters', chapters);
                 refreshAllUI();
             }, (err) => {
                 console.error("Lỗi tải chương đám mây:", err);
             });
         }
 
-        // Lắng nghe tiến độ đọc riêng của từng tài khoản
         function subscribeUserProgress() {
             if (unsubscribeProgress) {
                 unsubscribeProgress();
@@ -1072,11 +1047,10 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }, (err) => console.error("Lỗi đồng bộ tiến độ:", err));
         }
 
-        // Đăng nhập / Đăng ký bằng Google
         window.signInWithGoogle = async function() {
             if (!auth) {
                 window.closeModal('modal-login-required');
-                showToast('Chưa gắn cấu hình máy chủ đám mây. Xem file hướng dẫn để bật đăng nhập Google!');
+                showToast('Chưa gắn cấu hình máy chủ đám mây. Hãy dán CUSTOM_FIREBASE_CONFIG vào index.html!');
                 document.getElementById('cloud-setup-notice').classList.remove('hidden');
                 return;
             }
@@ -1100,18 +1074,17 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                 if (err.code === 'auth/popup-closed-by-user') {
                     showToast('Bạn đã đóng cửa sổ đăng nhập.');
                 } else if (err.code === 'auth/popup-blocked') {
-                    showToast('Trình duyệt đang chặn cửa sổ popup. Hãy cho phép mở popup rồi thử lại.');
+                    showToast('Trình duyệt đang chặn cửa sổ popup. Hãy cho phép popup rồi thử lại.');
                 } else if (err.code === 'auth/unauthorized-domain') {
-                    showToast('Tên miền web chưa được thêm vào Authorized Domains trong cài đặt Firebase!');
-                } else if (err.code === 'auth/operation-not-allowed') {
-                    showToast('Đăng nhập Google chưa được bật trong mục Authentication của Firebase!');
+                    showToast('Tên miền web chưa được thêm vào Authorized Domains trong Firebase!');
+                } else if (err.code === 'auth/api-key-not-valid.-please-pass-a-valid-api-key.') {
+                    showToast('Mã apiKey trong CUSTOM_FIREBASE_CONFIG chưa đúng. Hãy dán lại mã thật từ Firebase!');
                 } else {
-                    showToast('Không thể đăng nhập Google trong môi trường này. Hãy mở trực tiếp link web đã xuất bản.');
+                    showToast(`Lỗi đăng nhập: ${err.code || 'Vui lòng thử lại'}`);
                 }
             }
         };
 
-        // Đăng xuất tài khoản Google
         window.signOutGoogle = async function() {
             if (!auth) return;
             try {
@@ -1132,7 +1105,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         };
 
-        // Cập nhật giao diện nút Tài khoản & nút Duyệt bài của Chủ web
         function updateAuthUI() {
             const authContainer = document.getElementById('auth-container');
             const btnAdmin = document.getElementById('btn-admin-panel');
@@ -1198,10 +1170,10 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             updatePendingBadges();
             renderHome();
             if (activeView === 'story') renderStoryDetail();
+            if (activeView === 'reader') refreshReaderView();
             if (activeView === 'admin') renderAdminPanel();
         }
 
-        // Mở modal tài khoản
         window.openAccountModal = function() {
             if (!isGoogleUser()) {
                 window.openModal('modal-login-required');
@@ -1222,7 +1194,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             const roleBadge = document.getElementById('account-role-badge');
             const adminBtn = document.getElementById('account-btn-admin');
             if (isAdmin()) {
-                roleBadge.textContent = 'Chủ Web • Toàn quyền duyệt bài';
+                roleBadge.textContent = 'Chủ Web • Toàn quyền duyệt, sửa & xóa';
                 roleBadge.className = 'inline-block mt-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-600 text-white';
                 adminBtn.classList.remove('hidden');
             } else {
@@ -1233,7 +1205,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             window.openModal('modal-account');
         };
 
-        // Hiển thị thông báo nhanh (Toast)
         function showToast(message) {
             const toast = document.getElementById('toast');
             if (!toast) return;
@@ -1247,7 +1218,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }, 2800);
         }
 
-        // Chuyển đổi giữa 4 màn hình: home | story | reader | admin
         window.showView = function(viewName) {
             if (activeView === 'reader' && viewName !== 'reader') {
                 saveReadingProgress(lastKnownScrollPercent);
@@ -1288,7 +1258,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         };
 
-        // Chuyển Tab trên trang chủ
         window.switchHomeTab = function(tab) {
             homeTab = tab;
             const btnPublic = document.getElementById('tab-home-public');
@@ -1314,7 +1283,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             return `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex-shrink-0">Đã duyệt</span>`;
         }
 
-        // Render Trang chủ / Danh sách truyện
         function renderHome() {
             const container = document.getElementById('story-list');
             const myChapsSection = document.getElementById('my-chapters-section');
@@ -1338,9 +1306,9 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
 
             if (visibleStories.length === 0) {
                 container.innerHTML = `
-                    <div class="col-span-full surface-card rounded-2xl p-8 text-center opacity-75">
-                        <p class="mb-3">${homeTab === 'mine' ? 'Bạn chưa đăng bộ truyện nào.' : 'Chưa tìm thấy bộ truyện công khai nào.'}</p>
-                        <button onclick="handleOpenAddStory()" class="px-4 py-2 rounded-xl accent-bg text-sm font-medium">Đăng truyện ngay</button>
+                    <div class="col-span-full surface-card rounded-2xl p-8 text-center opacity-80">
+                        <p class="mb-3">${homeTab === 'mine' ? 'Bạn chưa đăng bộ truyện nào.' : 'Thư viện hiện chưa có bộ truyện nào.'}</p>
+                        <button onclick="handleOpenAddStory()" class="px-4 py-2 rounded-xl accent-bg text-sm font-medium hover:opacity-90">Đăng truyện đầu tiên</button>
                     </div>
                 `;
             } else {
@@ -1358,7 +1326,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                         ? `<button onclick="openChapter('${escapeHtml(story.id)}', '${escapeHtml(progChap.id)}', true)" class="flex-1 px-3.5 py-2 rounded-xl accent-bg text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity truncate">Đọc tiếp Ch.${progChap.number} (${pct}%)</button>`
                         : (storyChaps.length > 0
                             ? `<button onclick="openChapter('${escapeHtml(story.id)}', '${escapeHtml(storyChaps[0].id)}', false)" class="flex-1 px-3.5 py-2 rounded-xl accent-bg text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity">Đọc ngay</button>`
-                            : `<button onclick="openStoryDetail('${escapeHtml(story.id)}')" class="flex-1 px-3.5 py-2 rounded-xl accent-bg text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity">Xem chi tiết</button>`);
+                            : `<button onclick="openStoryDetail('${escapeHtml(story.id)}')" class="flex-1 px-3.5 py-2 rounded-xl accent-bg text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity">Mở truyện</button>`);
 
                     const rejectNote = (st === 'rejected' && story.rejectReason)
                         ? `<p class="mt-2 text-xs text-red-600 bg-red-500/10 px-2.5 py-1.5 rounded-lg">Lý do từ chối: ${escapeHtml(story.rejectReason)}</p>`
@@ -1366,6 +1334,10 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
 
                     const submitterLine = story.submittedByName
                         ? `<span class="opacity-60"> • Đăng bởi: ${escapeHtml(story.submittedByName)}</span>`
+                        : '';
+
+                    const quickEditBtn = canManageContent()
+                        ? `<button onclick="openEditStoryModal('${escapeHtml(story.id)}')" class="px-2.5 py-2 rounded-xl border border-current/20 text-xs hover:bg-current/5 transition-colors" title="Sửa thông tin truyện">Sửa</button>`
                         : '';
 
                     return `
@@ -1388,6 +1360,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                             <div class="flex items-center gap-2 pt-3 border-t border-current/10">
                                 ${actionBtnHtml}
                                 <button onclick="openStoryDetail('${escapeHtml(story.id)}')" class="px-3.5 py-2 rounded-xl border border-current/20 text-xs sm:text-sm font-medium hover:bg-current/5 transition-colors">Mục lục</button>
+                                ${quickEditBtn}
                             </div>
                         </div>
                     `;
@@ -1429,7 +1402,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
         }
         window.renderHome = renderHome;
 
-        // Mở trang chi tiết truyện
         window.openStoryDetail = function(storyId) {
             const targetId = storyId || activeStoryId;
             if (!targetId) {
@@ -1438,7 +1410,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
             const story = stories.find(s => s.id === targetId);
             if (!story || !canViewStory(story)) {
-                showToast('Truyện này chưa được duyệt công khai hoặc không tồn tại.');
+                showToast('Truyện này không tồn tại hoặc chưa được duyệt công khai.');
                 window.showView('home');
                 return;
             }
@@ -1448,7 +1420,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             window.showView('story');
         };
 
-        // Render Chi tiết truyện & Danh sách chương
         function renderStoryDetail() {
             const story = stories.find(s => s.id === activeStoryId);
             if (!story) {
@@ -1460,6 +1431,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                 .filter(c => c.storyId === story.id && canViewChapter(c))
                 .sort((a, b) => (a.number || 0) - (b.number || 0));
 
+            document.getElementById('header-title').textContent = story.title;
             document.getElementById('detail-genre').textContent = story.genre || 'Truyện chữ';
             document.getElementById('detail-title').textContent = story.title;
             document.getElementById('detail-author').textContent = `Tác giả: ${story.author || 'Đang cập nhật'}`;
@@ -1484,6 +1456,10 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             const canAddChapter = !cloudConnected || isAdmin() || isItemOwner(story);
             btnAddChap.classList.toggle('hidden', !canAddChapter);
 
+            const allowManage = canManageContent();
+            document.getElementById('btn-edit-story').classList.toggle('hidden', !allowManage);
+            document.getElementById('btn-delete-story').classList.toggle('hidden', !allowManage);
+
             const btnContinue = document.getElementById('btn-continue-reading');
             const prog = readingProgress[story.id];
             const progChap = prog ? storyChaps.find(c => c.id === prog.chapterId) : null;
@@ -1502,7 +1478,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             if (storyChaps.length === 0) {
                 chapListEl.innerHTML = `
                     <div class="surface-card rounded-2xl p-6 text-center text-sm opacity-75">
-                        Bộ truyện này chưa có chương nào được duyệt hiển thị.
+                        Bộ truyện này chưa có chương nào. Hãy bấm <strong>Thêm chương</strong> để bắt đầu đăng!
                     </div>
                 `;
                 return;
@@ -1514,21 +1490,30 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                 const extraBadge = chapSt !== 'approved' ? renderStatusBadgeHtml(chapSt) : '';
                 const badge = isCurrent
                     ? `<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full accent-bg flex-shrink-0">Đang đọc • ${Math.round(prog.scrollPercent || 0)}%</span>`
-                    : `<span class="text-xs opacity-50 flex-shrink-0">Đọc →</span>`;
+                    : `<span class="text-xs opacity-50 flex-shrink-0 hidden sm:inline">Đọc →</span>`;
+
+                const manageBtns = allowManage ? `
+                    <div class="flex items-center gap-1.5 flex-shrink-0 pl-2 border-l border-current/15">
+                        <button onclick="openEditChapterModal('${escapeHtml(chap.id)}')" class="px-2.5 py-1.5 rounded-lg border border-current/20 text-xs font-medium hover:bg-current/10 transition-colors" title="Sửa tên hoặc nội dung chương">Sửa</button>
+                        <button onclick="openDeleteModal('chapter', '${escapeHtml(chap.id)}')" class="px-2.5 py-1.5 rounded-lg border border-red-500/40 text-red-600 text-xs font-medium hover:bg-red-500/10 transition-colors" title="Xóa vĩnh viễn chương này">Xóa</button>
+                    </div>
+                ` : '';
 
                 return `
-                    <button onclick="openChapter('${escapeHtml(story.id)}', '${escapeHtml(chap.id)}', ${isCurrent ? 'true' : 'false'})" class="surface-card w-full text-left px-4 py-3.5 rounded-xl flex items-center justify-between gap-3 hover:border-current/40 transition-colors">
-                        <span class="font-medium text-sm sm:text-base reader-font truncate">${escapeHtml(chap.title)}</span>
-                        <div class="flex items-center gap-2 flex-shrink-0">
-                            ${extraBadge}
-                            ${badge}
+                    <div class="surface-card w-full px-4 py-3 rounded-xl flex items-center justify-between gap-2 hover:border-current/40 transition-colors">
+                        <div onclick="openChapter('${escapeHtml(story.id)}', '${escapeHtml(chap.id)}', ${isCurrent ? 'true' : 'false'})" class="flex-1 min-w-0 flex items-center justify-between gap-3 cursor-pointer py-0.5">
+                            <span class="font-medium text-sm sm:text-base reader-font truncate">${escapeHtml(chap.title)}</span>
+                            <div class="flex items-center gap-2 flex-shrink-0">
+                                ${extraBadge}
+                                ${badge}
+                            </div>
                         </div>
-                    </button>
+                        ${manageBtns}
+                    </div>
                 `;
             }).join('');
         }
 
-        // Nút đọc tiếp ở trang chi tiết truyện
         window.continueReadingCurrentStory = function() {
             const storyChaps = chapters
                 .filter(c => c.storyId === activeStoryId && canViewChapter(c))
@@ -1548,27 +1533,29 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         };
 
-        // Mở một chương cụ thể để đọc
-        window.openChapter = function(storyId, chapterId, restoreScroll = true) {
-            const story = stories.find(s => s.id === storyId);
+        function refreshReaderView() {
+            const story = stories.find(s => s.id === activeStoryId);
             const storyChaps = chapters
-                .filter(c => c.storyId === storyId && canViewChapter(c))
+                .filter(c => c.storyId === activeStoryId && canViewChapter(c))
                 .sort((a, b) => (a.number || 0) - (b.number || 0));
-            const chapIndex = storyChaps.findIndex(c => c.id === chapterId);
+            const chapIndex = storyChaps.findIndex(c => c.id === activeChapterId);
             const chap = storyChaps[chapIndex];
 
-            if (!story || !chap) {
-                showToast('Không tìm thấy nội dung chương này hoặc chương chưa được duyệt.');
+            if (!story) {
+                window.showView('home');
+                return;
+            }
+            if (!chap) {
+                window.openStoryDetail(activeStoryId);
                 return;
             }
 
-            activeStoryId = storyId;
-            window.activeStoryId = storyId;
-            activeChapterId = chapterId;
-
+            document.getElementById('header-subtitle').textContent = story.title;
+            document.getElementById('header-title').textContent = chap.title;
             document.getElementById('reader-story-title').textContent = story.title;
             document.getElementById('reader-chapter-title').textContent = chap.title;
             document.getElementById('reader-end-label').textContent = `— Hết chương ${chap.number || ''} —`;
+            document.getElementById('reader-admin-actions').classList.toggle('hidden', !canManageContent());
 
             const paragraphs = (chap.content || '')
                 .split(/\r?\n/)
@@ -1581,8 +1568,27 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
 
             document.getElementById('btn-prev-chap').disabled = chapIndex <= 0;
             document.getElementById('btn-next-chap').disabled = chapIndex >= storyChaps.length - 1;
+        }
+
+        window.openChapter = function(storyId, chapterId, restoreScroll = true) {
+            const story = stories.find(s => s.id === storyId);
+            const storyChaps = chapters
+                .filter(c => c.storyId === storyId && canViewChapter(c))
+                .sort((a, b) => (a.number || 0) - (b.number || 0));
+            const chap = storyChaps.find(c => c.id === chapterId);
+
+            if (!story || !chap) {
+                showToast('Không tìm thấy nội dung chương này hoặc chương chưa được duyệt.');
+                return;
+            }
+
+            activeStoryId = storyId;
+            window.activeStoryId = storyId;
+            activeChapterId = chapterId;
+            window.activeChapterId = chapterId;
 
             window.showView('reader');
+            refreshReaderView();
 
             const resumeBadge = document.getElementById('resume-badge');
             const prog = readingProgress[storyId];
@@ -1605,7 +1611,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         };
 
-        // Chuyển chương trước / sau
         window.navigateChapter = function(offset) {
             const storyChaps = chapters
                 .filter(c => c.storyId === activeStoryId && canViewChapter(c))
@@ -1617,7 +1622,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         };
 
-        // Lưu tiến độ đọc dở
         function saveReadingProgress(scrollPercent) {
             if (!activeStoryId || !activeChapterId) return;
             const chap = chapters.find(c => c.id === activeChapterId);
@@ -1638,7 +1642,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         }
 
-        // Lắng nghe cuộn trang để lưu vị trí đọc dở
         window.addEventListener('scroll', () => {
             if (activeView !== 'reader') return;
             const scrollTop = window.scrollY;
@@ -1664,7 +1667,9 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         });
 
-        // Kiểm tra đăng nhập Google trước khi mở form đăng truyện
+        // =========================================================================
+        // ĐĂNG TRUYỆN & CHỈNH SỬA TRUYỆN
+        // =========================================================================
         window.handleOpenAddStory = function() {
             if (cloudConnected && !isGoogleUser()) {
                 window.openModal('modal-login-required');
@@ -1678,13 +1683,12 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                     : 'Đang chạy chế độ cục bộ — truyện sẽ lưu trên máy này.';
                 submitBtn.textContent = 'Đăng truyện ngay';
             } else {
-                note.textContent = 'Truyện bạn đăng sẽ được gửi tới Chủ web (trinhtrunghai0611@gmail.com) duyệt trước khi hiển thị công khai cho mọi người.';
+                note.textContent = 'Truyện bạn đăng sẽ được gửi tới Chủ web (trinhtrunghai0611@gmail.com) duyệt trước khi hiển thị công khai.';
                 submitBtn.textContent = 'Gửi duyệt truyện';
             }
             window.openModal('modal-add-story');
         };
 
-        // Xử lý đăng truyện mới
         window.handleCreateStory = async function(e) {
             e.preventDefault();
             if (cloudConnected && !isGoogleUser()) {
@@ -1735,11 +1739,69 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                 }
             } catch (err) {
                 console.error("Lỗi đăng truyện:", err);
-                showToast('Không thể gửi truyện. Vui lòng kiểm tra quyền truy cập đám mây.');
+                showToast('Không thể gửi truyện. Vui lòng thử lại.');
             }
         };
 
-        // Mở modal thêm chương mới
+        // Mở modal Sửa thông tin truyện
+        window.openEditStoryModal = function(storyId) {
+            if (!canManageContent()) {
+                showToast('Chỉ Chủ web mới có quyền chỉnh sửa thông tin truyện.');
+                return;
+            }
+            const story = stories.find(s => s.id === storyId);
+            if (!story) return;
+
+            editingStoryId = story.id;
+            document.getElementById('edit-story-title').value = story.title || '';
+            document.getElementById('edit-story-author').value = story.author || '';
+            document.getElementById('edit-story-genre').value = story.genre || '';
+            document.getElementById('edit-story-desc').value = story.description || '';
+            window.openModal('modal-edit-story');
+        };
+
+        // Lưu chỉnh sửa thông tin truyện
+        window.handleUpdateStory = async function(e) {
+            e.preventDefault();
+            if (!canManageContent() || !editingStoryId) return;
+
+            const title = document.getElementById('edit-story-title').value.trim();
+            const author = document.getElementById('edit-story-author').value.trim() || 'Đang cập nhật';
+            const genre = document.getElementById('edit-story-genre').value.trim() || 'Truyện chữ';
+            const description = document.getElementById('edit-story-desc').value.trim();
+            if (!title) return;
+
+            const updates = {
+                title,
+                author,
+                genre,
+                description,
+                updatedAt: Date.now()
+            };
+
+            try {
+                if (db && isAdmin()) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'stories', editingStoryId), updates);
+                }
+                const idx = stories.findIndex(s => s.id === editingStoryId);
+                if (idx !== -1) {
+                    stories[idx] = { ...stories[idx], ...updates };
+                    await StandaloneDB.put('stories', stories[idx]);
+                }
+
+                window.closeModal('modal-edit-story');
+                editingStoryId = null;
+                refreshAllUI();
+                showToast('Đã cập nhật thông tin truyện!');
+            } catch (err) {
+                console.error("Lỗi cập nhật truyện:", err);
+                showToast('Không thể lưu thay đổi truyện.');
+            }
+        };
+
+        // =========================================================================
+        // THÊM CHƯƠNG & CHỈNH SỬA CHƯƠNG
+        // =========================================================================
         window.openAddChapterModal = function() {
             if (cloudConnected && !isGoogleUser()) {
                 window.openModal('modal-login-required');
@@ -1770,7 +1832,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             window.openModal('modal-add-chapter');
         };
 
-        // Xử lý thêm chương mới
         window.handleCreateChapter = async function(e) {
             e.preventDefault();
             if (!activeStoryId) return;
@@ -1805,6 +1866,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                     await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'chapters', newId), newChapter);
                 } else {
                     chapters.push(newChapter);
+                    chapters.sort((a, b) => (a.number || 0) - (b.number || 0));
                     await StandaloneDB.put('chapters', newChapter);
                 }
 
@@ -1818,8 +1880,62 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         };
 
+        // Mở modal Sửa chương (số chương, tên chương, nội dung chương)
+        window.openEditChapterModal = function(chapterId) {
+            if (!canManageContent()) {
+                showToast('Chỉ Chủ web mới có quyền chỉnh sửa chương.');
+                return;
+            }
+            const chap = chapters.find(c => c.id === chapterId);
+            if (!chap) return;
+
+            editingChapterId = chap.id;
+            document.getElementById('edit-chap-number').value = chap.number || 1;
+            document.getElementById('edit-chap-title').value = chap.title || '';
+            document.getElementById('edit-chap-content').value = chap.content || '';
+            window.openModal('modal-edit-chapter');
+        };
+
+        // Lưu chỉnh sửa chương
+        window.handleUpdateChapter = async function(e) {
+            e.preventDefault();
+            if (!canManageContent() || !editingChapterId) return;
+
+            const number = parseInt(document.getElementById('edit-chap-number').value, 10) || 1;
+            const title = document.getElementById('edit-chap-title').value.trim();
+            const content = document.getElementById('edit-chap-content').value.trim();
+            if (!title || !content) return;
+
+            const updates = {
+                number,
+                title,
+                content,
+                updatedAt: Date.now()
+            };
+
+            try {
+                if (db && isAdmin()) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'chapters', editingChapterId), updates);
+                }
+                const idx = chapters.findIndex(c => c.id === editingChapterId);
+                if (idx !== -1) {
+                    chapters[idx] = { ...chapters[idx], ...updates };
+                    chapters.sort((a, b) => (a.number || 0) - (b.number || 0));
+                    await StandaloneDB.put('chapters', chapters[idx]);
+                }
+
+                window.closeModal('modal-edit-chapter');
+                editingChapterId = null;
+                refreshAllUI();
+                showToast('Đã cập nhật chương thành công!');
+            } catch (err) {
+                console.error("Lỗi cập nhật chương:", err);
+                showToast('Không thể lưu thay đổi chương.');
+            }
+        };
+
         // =========================================================================
-        // BẢNG KIỂM DUYỆT CỦA CHỦ WEB (trinhtrunghai0611@gmail.com)
+        // BẢNG KIỂM DUYỆT & XÓA NỘI DUNG
         // =========================================================================
         window.openAdminView = function() {
             if (!isAdmin()) {
@@ -1865,7 +1981,8 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                         <p class="text-sm opacity-85 bg-current/5 p-3 rounded-xl leading-relaxed">${escapeHtml(s.description || 'Không có mô tả.')}</p>
                         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-current/10">
                             <button onclick="approveItem('story', '${escapeHtml(s.id)}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-medium hover:bg-emerald-700">✓ Duyệt công khai</button>
-                            <button onclick="openRejectModal('story', '${escapeHtml(s.id)}', '${escapeHtml(s.title)}')" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs sm:text-sm font-medium hover:bg-red-700">✕ Từ chối</button>
+                            <button onclick="openEditStoryModal('${escapeHtml(s.id)}')" class="px-3.5 py-2 rounded-xl border border-current/20 text-xs sm:text-sm hover:bg-current/5">Sửa thông tin</button>
+                            <button onclick="openRejectModal('story', '${escapeHtml(s.id)}')" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs sm:text-sm font-medium hover:bg-red-700">✕ Từ chối</button>
                             <button onclick="openStoryDetail('${escapeHtml(s.id)}')" class="px-3.5 py-2 rounded-xl border border-current/20 text-xs sm:text-sm hover:bg-current/5">Xem trang truyện</button>
                         </div>
                     </div>
@@ -1896,7 +2013,8 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                             <p class="text-xs opacity-70 line-clamp-2">${escapeHtml(previewText)}</p>
                             <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-current/10">
                                 <button onclick="approveItem('chapter', '${escapeHtml(c.id)}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-medium hover:bg-emerald-700">✓ Duyệt công khai</button>
-                                <button onclick="openRejectModal('chapter', '${escapeHtml(c.id)}', '${escapeHtml(c.title)}')" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs sm:text-sm font-medium hover:bg-red-700">✕ Từ chối</button>
+                                <button onclick="openEditChapterModal('${escapeHtml(c.id)}')" class="px-3.5 py-2 rounded-xl border border-current/20 text-xs sm:text-sm hover:bg-current/5">Sửa chương</button>
+                                <button onclick="openRejectModal('chapter', '${escapeHtml(c.id)}')" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs sm:text-sm font-medium hover:bg-red-700">✕ Từ chối</button>
                                 ${parentStory ? `<button onclick="openChapter('${escapeHtml(parentStory.id)}', '${escapeHtml(c.id)}', false)" class="px-3.5 py-2 rounded-xl border border-current/20 text-xs sm:text-sm hover:bg-current/5">Đọc thử toàn trang</button>` : ''}
                             </div>
                         </div>
@@ -1913,9 +2031,10 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                                     <h3 class="text-base sm:text-lg font-bold reader-font">${escapeHtml(s.title)}</h3>
                                     <p class="text-xs opacity-70">Tác giả: ${escapeHtml(s.author || 'Đang cập nhật')} • ${chaps.length} chương đã duyệt • Đăng bởi: ${escapeHtml(s.submittedByEmail || 'Hệ thống')}</p>
                                 </div>
-                                <div class="flex items-center gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
                                     <button onclick="openStoryDetail('${escapeHtml(s.id)}')" class="px-3 py-1.5 rounded-lg border border-current/20 text-xs hover:bg-current/5">Mở</button>
-                                    <button onclick="openDeleteModal('story', '${escapeHtml(s.id)}', '${escapeHtml(s.title)}')" class="px-3 py-1.5 rounded-lg border border-red-500/40 text-red-600 text-xs hover:bg-red-500/10">Xóa truyện</button>
+                                    <button onclick="openEditStoryModal('${escapeHtml(s.id)}')" class="px-3 py-1.5 rounded-lg border border-current/20 text-xs hover:bg-current/5">Sửa truyện</button>
+                                    <button onclick="openDeleteModal('story', '${escapeHtml(s.id)}')" class="px-3 py-1.5 rounded-lg border border-red-500/40 text-red-600 text-xs hover:bg-red-500/10">Xóa truyện</button>
                                 </div>
                             </div>
                             ${chaps.length > 0 ? `
@@ -1925,7 +2044,10 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                                         ${chaps.map(c => `
                                             <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-current/5">
                                                 <span class="truncate">${escapeHtml(c.title)}</span>
-                                                <button onclick="openDeleteModal('chapter', '${escapeHtml(c.id)}', '${escapeHtml(c.title)}')" class="text-red-600 hover:underline flex-shrink-0">Xóa</button>
+                                                <div class="flex items-center gap-2.5 flex-shrink-0">
+                                                    <button onclick="openEditChapterModal('${escapeHtml(c.id)}')" class="hover:underline">Sửa</button>
+                                                    <button onclick="openDeleteModal('chapter', '${escapeHtml(c.id)}')" class="text-red-600 hover:underline">Xóa</button>
+                                                </div>
                                             </div>
                                         `).join('')}
                                     </div>
@@ -1937,7 +2059,6 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         }
 
-        // Duyệt truyện hoặc chương
         window.approveItem = async function(type, id) {
             if (!isAdmin() || !db) return;
             const colName = type === 'story' ? 'stories' : 'chapters';
@@ -1955,11 +2076,12 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         };
 
-        // Mở modal nhập lý do từ chối
-        window.openRejectModal = function(type, id, title) {
+        window.openRejectModal = function(type, id) {
             if (!isAdmin()) return;
+            const item = type === 'story' ? stories.find(s => s.id === id) : chapters.find(c => c.id === id);
+            if (!item) return;
             pendingRejectTarget = { type, id };
-            document.getElementById('reject-target-label').textContent = `${type === 'story' ? 'Truyện' : 'Chương'}: ${title}`;
+            document.getElementById('reject-target-label').textContent = `${type === 'story' ? 'Truyện' : 'Chương'}: ${item.title}`;
             document.getElementById('input-reject-reason').value = '';
             window.openModal('modal-reject');
         };
@@ -1984,38 +2106,69 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             }
         };
 
-        // Mở modal xác nhận xóa
-        window.openDeleteModal = function(type, id, title) {
-            if (!isAdmin()) return;
+        window.openDeleteModal = function(type, id) {
+            if (!canManageContent()) {
+                showToast('Chỉ Chủ web mới có quyền xóa nội dung.');
+                return;
+            }
+            const item = type === 'story' ? stories.find(s => s.id === id) : chapters.find(c => c.id === id);
+            if (!item) return;
             pendingDeleteTarget = { type, id };
             document.getElementById('delete-confirm-text').textContent = type === 'story'
-                ? `Bạn có chắc muốn xóa vĩnh viễn truyện "${title}" cùng toàn bộ các chương thuộc truyện này không?`
-                : `Bạn có chắc muốn xóa vĩnh viễn chương "${title}" không?`;
+                ? `Bạn có chắc muốn xóa vĩnh viễn truyện "${item.title}" cùng toàn bộ các chương thuộc truyện này không?`
+                : `Bạn có chắc muốn xóa vĩnh viễn "${item.title}" không?`;
             window.openModal('modal-confirm-delete');
         };
 
         window.executeDeleteItem = async function() {
-            if (!isAdmin() || !db || !pendingDeleteTarget) return;
+            if (!canManageContent() || !pendingDeleteTarget) return;
             const { type, id } = pendingDeleteTarget;
             try {
                 if (type === 'story') {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'stories', id));
-                    await StandaloneDB.delete('stories', id);
                     const relatedChaps = chapters.filter(c => c.storyId === id);
+                    if (db && isAdmin()) {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'stories', id));
+                        for (const c of relatedChaps) {
+                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'chapters', c.id));
+                        }
+                    }
+                    stories = stories.filter(s => s.id !== id);
+                    chapters = chapters.filter(c => c.storyId !== id);
+                    await StandaloneDB.delete('stories', id);
                     for (const c of relatedChaps) {
-                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'chapters', c.id));
                         await StandaloneDB.delete('chapters', c.id);
                     }
+                    if (activeStoryId === id) {
+                        activeStoryId = null;
+                        window.activeStoryId = null;
+                        activeChapterId = null;
+                        window.activeChapterId = null;
+                        if (activeView === 'story' || activeView === 'reader') {
+                            window.showView('home');
+                        }
+                    }
                 } else {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'chapters', id));
+                    if (db && isAdmin()) {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'chapters', id));
+                    }
+                    chapters = chapters.filter(c => c.id !== id);
                     await StandaloneDB.delete('chapters', id);
+                    if (activeChapterId === id) {
+                        activeChapterId = null;
+                        window.activeChapterId = null;
+                        if (activeView === 'reader') {
+                            window.openStoryDetail(activeStoryId);
+                        }
+                    }
                 }
+
                 window.closeModal('modal-confirm-delete');
                 pendingDeleteTarget = null;
-                showToast('Đã xóa nội dung.');
+                refreshAllUI();
+                showToast('Đã xóa vĩnh viễn nội dung!');
             } catch (err) {
                 console.error("Lỗi xóa nội dung:", err);
-                showToast('Không thể xóa nội dung.');
+                showToast('Không thể xóa nội dung. Vui lòng thử lại.');
             }
         };
 
@@ -2054,11 +2207,11 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
                 const parsed = JSON.parse(text);
                 if (Array.isArray(parsed.stories)) {
                     stories = parsed.stories;
-                    await StandaloneDB.bulkPut('stories', stories);
+                    await StandaloneDB.replaceAll('stories', stories);
                 }
                 if (Array.isArray(parsed.chapters)) {
                     chapters = parsed.chapters;
-                    await StandaloneDB.bulkPut('chapters', chapters);
+                    await StandaloneDB.replaceAll('chapters', chapters);
                 }
                 if (parsed.readingProgress && typeof parsed.readingProgress === 'object') {
                     readingProgress = parsed.readingProgress;
@@ -2075,7 +2228,7 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
         };
 
         // =========================================================================
-        // ĐIỀU KHIỂN MODAL & CÀI ĐẶT GIAO DIỆN ĐỌC
+        // ĐIỀU KHIỂN MODAL & CÀI ĐẶT GIAO DIỆN ĐỌC (8 FONT + GIÃN DÒNG)
         // =========================================================================
         window.openModal = function(modalId) {
             const el = document.getElementById(modalId);
@@ -2100,14 +2253,25 @@ Trong bóng tối, Tưởng Minh Nhiên cảm thấy bàn tay Thiệu Lan lạnh
             if (persist) StandaloneDB.put('settings', { key: 'theme', value: theme });
         };
 
-        window.setFont = function(fontType, persist = true) {
-            const isSerif = fontType === 'serif';
-            root.style.setProperty('--font-family', isSerif ? "'Lora', Georgia, serif" : "'Be Vietnam Pro', sans-serif");
-            const btnSerif = document.getElementById('btn-serif');
-            const btnSans = document.getElementById('btn-sans');
-            if (btnSerif) btnSerif.classList.toggle('bg-current/10', isSerif);
-            if (btnSans) btnSans.classList.toggle('bg-current/10', !isSerif);
-            if (persist) StandaloneDB.put('settings', { key: 'font', value: fontType });
+        window.setFont = function(fontKey, persist = true) {
+            const safeKey = FONT_MAP[fontKey] ? fontKey : 'lora';
+            root.style.setProperty('--font-family', FONT_MAP[safeKey]);
+            Object.keys(FONT_MAP).forEach(k => {
+                const btn = document.getElementById(`btn-font-${k}`);
+                if (btn) btn.classList.toggle('active', k === safeKey);
+            });
+            if (persist) StandaloneDB.put('settings', { key: 'font', value: safeKey });
+        };
+
+        window.setLineHeight = function(val, persist = true) {
+            const safeVal = ['1.55', '1.8', '2.1'].includes(String(val)) ? String(val) : '1.8';
+            root.style.setProperty('--line-height', safeVal);
+            const mapId = { '1.55': 'btn-lh-155', '1.8': 'btn-lh-18', '2.1': 'btn-lh-21' };
+            Object.entries(mapId).forEach(([k, id]) => {
+                const btn = document.getElementById(id);
+                if (btn) btn.classList.toggle('active', k === safeVal);
+            });
+            if (persist) StandaloneDB.put('settings', { key: 'lineHeight', value: safeVal });
         };
 
         function applyFontSize(size, persist = true) {
